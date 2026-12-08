@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Rashad — Portfolio</title>
+  <style>
+    :root {
+      --bg: #07090d;
+      --surface: rgba(16, 22, 34, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-hover: rgba(56, 189, 248, 0.55);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --slate: #64748b;
+      --navy: #0f294a;
+      --blue-accent: #38bdf8;
+      --blue-mid: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(115px);
+      opacity: 0.34;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 350px;
+      height: 350px;
+      background: #0f294a;
+      top: -90px;
+      left: -80px;
+    }
+
+    .orb-2 {
+      width: 390px;
+      height: 390px;
+      background: #1e293b;
+      top: 32%;
+      right: -120px;
+      animation-delay: -4s;
+    }
+
+    .orb-3 {
+      width: 310px;
+      height: 310px;
+      background: #172554;
+      bottom: 5%;
+      left: 15%;
+      animation-delay: -8s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, 40px) scale(1.1); }
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(ellipse at center, black 42%, transparent 86%);
+      pointer-events: none;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(7, 9, 13, 0.78);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.2rem;
+      background: linear-gradient(90deg, #e2e8f0, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.25s;
+      position: relative;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #fff;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #94a3b8, var(--blue-accent));
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 84px 0 40px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero {
+      min-height: 86vh;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 36px;
+      padding-top: 40px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: #cbd5e1;
+      font-size: 0.82rem;
+      font-weight: 500;
+      margin-bottom: 20px;
+      box-shadow: 0 0 20px rgba(15, 41, 74, 0.45);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #cbd5e1, #38bdf8, #1d4ed8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .typing-wrap {
+      margin-top: 14px;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      min-height: 36px;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.2em;
+      background: var(--blue-accent);
+      vertical-align: middle;
+      margin-left: 3px;
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .hero-desc {
+      margin-top: 14px;
+      color: var(--muted);
+      max-width: 500px;
+      font-size: 1rem;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.9);
+      color: #e2e8f0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #172554, #1e3a8a);
+      border-color: rgba(56, 189, 248, 0.4);
+      color: #f8fafc;
+      box-shadow: 0 0 24px rgba(23, 37, 84, 0.65);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hover);
+      box-shadow: 0 8px 28px rgba(15, 41, 74, 0.6);
+    }
+
+    .socials {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+      text-decoration: none;
+      transition: all 0.25s;
+    }
+
+    .social-icon:hover {
+      color: #fff;
+      border-color: var(--border-hover);
+      background: rgba(23, 37, 84, 0.75);
+      transform: translateY(-3px);
+    }
+
+    .hero-visual {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(9, 13, 22, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 35px rgba(15, 41, 74, 0.4);
+      animation: floatCard 5s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatCard {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-10px); }
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .profile-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .profile-name {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .profile-line {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+    }
+
+    .profile-grade {
+      margin-top: 6px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(23, 37, 84, 0.55);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--blue-accent);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .sec-head {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .sec-head h2 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #e2e8f0, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .sec-head p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .about-name {
+      font-size: 2rem;
+      font-weight: 800;
+      margin: 6px 0 14px;
+      line-height: 1.2;
+    }
+
+    .quote-box {
+      margin: 18px 0 22px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(15, 41, 74, 0.35);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #cbd5e1;
+      font-size: 0.9rem;
+      font-style: italic;
+    }
+
+    .photo-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .photo-ring {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, #64748b, #1e3a8a, #38bdf8);
+      box-shadow: 0 0 42px rgba(29, 78, 216, 0.35);
+      transition: transform 0.4s ease;
+    }
+
+    .photo-ring:hover {
+      transform: scale(1.04) rotate(2deg);
+    }
+
+    .photo-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: #090d16;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 40px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-hover);
+      box-shadow: 0 12px 30px rgba(15, 41, 74, 0.55);
+    }
+
+    .stat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .stat-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      display: grid;
+      place-items: center;
+      color: var(--blue-accent);
+      font-weight: bold;
+    }
+
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 800;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #e2e8f0;
+      text-transform: uppercase;
+    }
+
+    .stat-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 6px;
+      gap: 6px;
+      margin-bottom: 28px;
+    }
+
+    .tab-btn {
+      padding: 14px 10px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(23, 37, 84, 0.9), rgba(30, 41, 59, 0.9));
+      color: #fff;
+      box-shadow: 0 0 20px rgba(15, 41, 74, 0.55);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeTab 0.4s ease;
+    }
+
+    .tab-panel.active {
+      display: grid;
+    }
+
+    @keyframes fadeTab {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .cards-grid {
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      transition: all 0.3s ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-hover);
+      box-shadow: 0 14px 34px rgba(15, 41, 74, 0.55);
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--blue-accent);
+      background: rgba(23, 37, 84, 0.75);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .info-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+      color: #f8fafc;
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 18px;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+
+    .bullet-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--blue-accent);
+      font-weight: bold;
+      font-size: 1.1rem;
+      line-height: 1.35;
+    }
+
+    .contact-card {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      background: rgba(7, 9, 13, 0.75);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.25s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--blue-accent);
+    }
+
+    .comment-list {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .comment-item {
+      background: rgba(30, 41, 59, 0.35);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .comment-item strong {
+      color: var(--blue-accent);
+      font-size: 0.9rem;
+    }
+
+    .comment-item p {
+      color: #cbd5e1;
+      font-size: 0.88rem;
+      margin-top: 4px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+      margin-top: 60px;
+    }
+
+    @media (max-width: 780px) {
+      .hero, .about-grid {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="bg-grid"></div>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#home" class="logo">Rashad</a>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <section id="home" class="hero">
+      <div class="reveal">
+        <div class="badge">&#10024; Ready to Innovate</div>
+        <h1>
+          <span class="gradient-text">Tech Support</span>
+        </h1>
+        <div class="typing-wrap">
+          <span id="typing-text"></span><span class="cursor"></span>
+        </div>
+        <p class="hero-desc">
+          Menggabungkan dasar Teknik Komputer dan Jaringan, pengelolaan data, dan eksplorasi web untuk kebutuhan kerja modern.
+        </p>
+
+        <div class="hero-btns">
+          <a href="#portfolio" class="btn btn-primary">Kemampuan &#8599;</a>
+          <a href="#contact" class="btn">Contact &#9993;</a>
+        </div>
+
+        <div class="socials">
+          <a href="#contact" class="social-icon" title="Email">@</a>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="window-dots">
+          <span class="dot" style="background:#64748b;"></span>
+          <span class="dot" style="background:#475569;"></span>
+          <span class="dot" style="background:#38bdf8;"></span>
+        </div>
+        <div class="profile-box">
+          <div class="profile-name">Muhammad Rashad</div>
+          <div class="profile-line">Lulusan SMK</div>
+          <div class="profile-line">Tehknik Komputer dan Jaringan</div>
+          <div class="profile-grade">Lulus dengan nilai rata-rata: 85,4</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="reveal">
+      <div class="sec-head">
+        <h2>About Me</h2>
+        <p>&#10024; Transforming ideas into digital experiences &#10024;</p>
+      </div>
+
+      <div class="about-grid">
+        <div>
+          <span class="gradient-text" style="font-weight:700; font-size:1.3rem;">Hello, I'm</span>
+          <h3 class="about-name">Muhammad Rashad</h3>
+          <p style="color:var(--muted);">
+            Saya lulusan SMK Teknik Komputer dan Jaringan yang terbiasa menangani administrasi data, dukungan teknis perangkat, digital marketing, serta pengembangan web ringan. Terbiasa bekerja rapi, komunikatif, dan tepat waktu.
+          </p>
+          <div class="quote-box">
+            "Leveraging technology as a creative tool, not a limitation."
+          </div>
+          <div class="hero-btns" style="margin-top:0;">
+            <a href="#portfolio" class="btn btn-primary">&lt;/&gt; Lihat Kemampuan</a>
+          </div>
+        </div>
+
+        <div class="photo-wrap">
+          <div class="photo-ring">
+            <img src="IMG-20261208-WA0005.jpg" alt="Foto Muhammad Rashad" />
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon">&lt;/&gt;</div>
+            <div class="stat-num">8</div>
+          </div>
+          <div class="stat-label">Total Kemampuan</div>
+          <div class="stat-sub">Hard skill &amp; soft skill utama</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon">&#9733;</div>
+            <div class="stat-num">2</div>
+          </div>
+          <div class="stat-label">Pengalaman</div>
+          <div class="stat-sub">Karang taruna &amp; PKL SMK</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon">&#9889;</div>
+            <div class="stat-num">90%</div>
+          </div>
+          <div class="stat-label">Kepuasan Pelanggan</div>
+          <div class="stat-sub">Layanan &amp; service saat PKL</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio" class="reveal">
+      <div class="sec-head">
+        <h2>Profil Kemampuan &amp; Pengalaman</h2>
+        <p>Ringkasan hard skill, soft skill, serta pengalaman organisasi dan praktik kerja.</p>
+      </div>
+
+      <div class="tabs-bar">
+        <button class="tab-btn active" onclick="openTab('kemampuan', this)">KEMAMPUAN</button>
+        <button class="tab-btn" onclick="openTab('pengalaman', this)">PENGALAMAN</button>
+      </div>
+
+      <div id="tab-kemampuan" class="tab-panel cards-grid active">
+        <div class="info-card">
+          <span class="card-tag">Hard Skill</span>
+          <h3>Keterampilan Teknis</h3>
+          <ul class="bullet-list">
+            <li>Digital marketing</li>
+            <li>Data entry</li>
+            <li>Pengarsipan data</li>
+            <li>Internet &amp; Email</li>
+            <li>Coding web tipis-tipis</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <span class="card-tag">Soft Skill</span>
+          <h3>Keterampilan Interpersonal &amp; Kerja</h3>
+          <ul class="bullet-list">
+            <li>Komunikasi dengan baik</li>
+            <li>Management waktu</li>
+            <li>Adaptasi dan cepat belajar</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="tab-pengalaman" class="tab-panel cards-grid">
+        <div class="info-card">
+          <span class="card-tag">Organisasi</span>
+          <h3>Karang Taruna</h3>
+          <ul class="bullet-list">
+            <li>Menyusun dokumentasi serta mengelola penyebaran informasi kegiatan</li>
+            <li>Beradaptasi dalam pelaksanaan lomba dan kegiatan sosial</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <span class="card-tag">Praktik Kerja</span>
+          <h3>PKL SMK</h3>
+          <ul class="bullet-list">
+            <li>Mendukung proses pengantaran dan juga pengemasan dengan bekerja sama dalam sebuah tim yang terdiri dari 3 orang sehingga penyelesaian tepat waktu</li>
+            <li>Mengasah keterampilan service komputer dan memberikan pelayanan baik pada pelanggan dengan tingkat kepuasan 90%</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="reveal">
+      <div class="sec-head">
+        <h2>Hubungi Saya</h2>
+        <p>Kirimi saya pesan atau tinggalkan komentar di bawah ini.</p>
+      </div>
+
+      <div class="contact-card">
+        <h3 style="margin-bottom:16px;">Comments (<span id="comment-count">1</span>)</h3>
+        <form onsubmit="addComment(event)">
+          <div class="form-group">
+            <label>Name *</label>
+            <input type="text" id="c-name" placeholder="Masukkan nama kamu" required />
+          </div>
+          <div class="form-group">
+            <label>Message *</label>
+            <textarea id="c-msg" rows="3" placeholder="Tulis pesan kamu di sini..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Post Comment</button>
+        </form>
+
+        <div class="comment-list" id="comment-list">
+          <div class="comment-item">
+            <strong>Muhammad Rashad</strong>
+            <p>Selamat datang di website portofolio saya! Silakan tinggalkan pesan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    &copy; 2026 Muhammad Rashad. Built on Android with Termux.
+  </footer>
+
+  <script>
+    const words = ["TKJ Graduate", "Computer & IT Support", "Data & Admin Specialist", "Digital Marketing"];
+    let wordIdx = 0;
+    let charIdx = 0;
+    let isDeleting = false;
+    const typingEl = document.getElementById("typing-text");
+
+    function typeLoop() {
+      const current = words[wordIdx];
+      if (!isDeleting) {
+        typingEl.textContent = current.slice(0, charIdx + 1);
+        charIdx++;
+        if (charIdx === current.length) {
+          isDeleting = true;
+          setTimeout(typeLoop, 1400);
+          return;
+        }
+      } else {
+        typingEl.textContent = current.slice(0, charIdx - 1);
+        charIdx--;
+        if (charIdx === 0) {
+          isDeleting = false;
+          wordIdx = (wordIdx + 1) % words.length;
+        }
+      }
+      setTimeout(typeLoop, isDeleting ? 55 : 95);
+    }
+    typeLoop();
+
+    const reveals = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach((el) => observer.observe(el));
+
+    function openTab(tabName, btn) {
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function addComment(e) {
+      e.preventDefault();
+      const name = document.getElementById("c-name").value.trim();
+      const msg = document.getElementById("c-msg").value.trim();
+      if (!name || !msg) return;
+
+      const list = document.getElementById("comment-list");
+      const item = document.createElement("div");
+      item.className = "comment-item";
+      item.innerHTML = `<strong>${escapeHtml(name)}</strong><p>${escapeHtml(msg)}</p>`;
+      list.prepend(item);
+
+      const countEl = document.getElementById("comment-count");
+      countEl.textContent = parseInt(countEl.textContent) + 1;
+
+      document.getElementById("c-name").value = "";
+      document.getElementById("c-msg").value = "";
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+  </script>
+</body>
+</html>
